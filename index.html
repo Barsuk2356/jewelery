@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE JEWELRY | Ювелирное искусство премиум-класса</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #050505;
+            --black-light: #0a0a0a;
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #AA8C2C;
+            --burgundy: #2A0A0F;
+            --white: #ffffff;
+            --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Canvas для эффектов */
+        #noise-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+        }
+
+        /* Шапка */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 25px 0;
+            transition: all 0.4s var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(5, 5, 5, 0.95);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 4px;
+            font-weight: 300;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Кнопки премиум */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.5s var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 40px -10px rgba(212, 175, 55, 0.3);
+            letter-spacing: 4px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--black);
+            border: none;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary::before {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px -10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Герой с параллаксом */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 150px 20px 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(74, 14, 23, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            letter-spacing: 8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 10vw, 120px);
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: goldShimmer 5s linear infinite, fadeInUp 1.2s ease forwards;
+            line-height: 1;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.8s;
+        }
+
+        /* Декоративная линия */
+        .decorative-line {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            margin: 0 auto 50px;
+            opacity: 0;
+            animation: growLine 1.5s ease forwards 1s;
+        }
+
+        @keyframes growLine {
+            to { height: 80px; opacity: 1; }
+            from { height: 0; opacity: 0; }
+        }
+
+        /* Секции общие */
+        section {
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 5vw, 56px);
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: rgba(212, 175, 55, 0.4);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .section-title::before { left: -40px; }
+        .section-title::after { right: -40px; }
+
+        .section-header:hover .section-title::before,
+        .section-header:hover .section-title::after {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Преимущества с 3D эффектом */
+        .advantages {
+            padding: 150px 0;
+            background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.02), transparent);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            perspective: 1000px;
+        }
+
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.6s var(--transition);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .advantage-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transition: left 0.8s;
+        }
+
+        .advantage-card:hover::before {
+            left: 100%;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 
+                0 20px 60px -20px rgba(212, 175, 55, 0.2),
+                inset 0 1px 0 rgba(212, 175, 55, 0.1);
+        }
+
+        .advantage-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .advantage-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 30px;
+            filter: grayscale(20%) brightness(0.9);
+            transition: all 0.5s;
+        }
+
+        .advantage-card:hover .advantage-image {
+            filter: grayscale(0%) brightness(1);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+        }
+
+        .advantage-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--gold-light);
+            font-weight: 400;
+        }
+
+        .advantage-card p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Каталог с hover-эффектами */
+        .catalog {
+            padding: 150px 0;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.6), rgba(10, 10, 10, 0.8));
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--transition);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 30px;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .product-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* О бренде */
+        .about {
+            padding: 150px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: 
+                radial-gradient(circle at center, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .about-stats::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .stat-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s var(--transition);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            color: var(--gold);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 300;
+        }
+
+        /* Галерея с лайтбоксом */
+        .gallery {
+            padding: 150px 0;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.03), transparent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.8s var(--transition);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--transition), filter 0.5s;
+            filter: brightness(0.8) contrast(1.1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+            filter: brightness(1) contrast(1.1);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid transparent;
+            transition: all 0.5s;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::before {
+            border-color: var(--gold);
+            box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .gallery-item::after {
+            content: 'Увеличить';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: all 0.5s;
+            border: 1px solid var(--gold);
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.7);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Лайтбокс */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10001;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.3);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            color: var(--gold);
+            font-size: 40px;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            border-color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        /* Контакты */
+        .contact {
+            padding: 150px 0 80px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .contact-item {
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s var(--transition);
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.3;
+        }
+
+        .contact-item h4 {
+            color: var(--gold);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.02), transparent);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 30px;
+            display: inline-block;
+            letter-spacing: 6px;
+            font-weight: 300;
+        }
+
+        .footer-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto 30px;
+            opacity: 0.3;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(30px);
+            z-index: 999;
+            flex-direction: column;
+            padding: 100px 50px;
+            transition: right 0.5s var(--transition);
+            border-left: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: block;
+            transition: all 0.3s;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--gold);
+            padding-left: 20px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.5s;
+            backdrop-filter: blur(5px);
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-links, header .btn {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .advantages-grid,
+            .catalog-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .hero {
+                padding: 120px 20px 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-image-wrapper {
+                height: 250px;
+            }
+            
+            .advantage-image {
+                height: 200px;
+            }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+            border-radius: 4px;
+        }
+
+        /* Выделение текста золотым */
+        ::selection {
+            background: rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas для эффектов -->
+    <canvas id="noise-canvas"></canvas>
+
+    <!-- Лайтбокс -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-close">&times;</div>
+        <img src="" alt="Fullscreen" id="lightbox-img">
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span>◆</span>
+                    LUXE JEWELRY
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#catalog">Коллекция</a></li>
+                    <li><a href="#about">О доме</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                    <li><a href="#contact" class="btn">Записаться</a></li>
+                </ul>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#catalog" onclick="toggleMenu()">Коллекция</a>
+        <a href="#about" onclick="toggleMenu()">О доме</a>
+        <a href="#gallery" onclick="toggleMenu()">Галерея</a>
+        <a href="#contact" onclick="toggleMenu()">Контакты</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg" id="parallax-bg"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Эстетика совершенства</div>
+            <h1>Ювелирное<br>искусство</h1>
+            <div class="decorative-line"></div>
+            <p class="hero-text">Создаём моменты на века. Каждое изделие — бессмертный шедевр.</p>
+            <a href="#catalog" class="btn btn-primary">Исследовать коллекцию</a>
+        </div>
+    </section>
+
+    <section class="advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши стандарты</h2>
+                <p class="section-subtitle">Безупречность в деталях</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card" data-delay="0">
+                    <span class="advantage-number">01</span>
+                    <img src="https://e.radikal.host/2026/04/20/12160935d9.png" alt="Бриллианты GIA" class="advantage-image">
+                    <h3>Бриллианты GIA</h3>
+                    <p>Сертифицированные камни с документами международного образца. Каждый бриллиант проходит строгий отбор по 4C.</p>
+                </div>
+                <div class="advantage-card" data-delay="0.2">
+                    <span class="advantage-number">02</span>
+                    <img src="https://e.radikal.host/2026/04/20/yuvelir7.jpg" alt="Ручная работа" class="advantage-image">
+                    <h3>Ручная работа</h3>
+                    <p>Мастера с 30-летним опытом создают каждое изделие вручную, вкладывая душу и вековые традиции.</p>
+                </div>
+                <div class="advantage-card" data-delay="0.4">
+                    <span class="advantage-number">03</span>
+                    <img src="https://e.radikal.host/2026/04/20/P2080350.webp" alt="Подарочная упаковка" class="advantage-image">
+                    <h3>Премиум упаковка</h3>
+                    <p>Эксклюзивные шкатулки из итальянской кожи с персональной гравировкой и золотым тиснением.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Коллекция</h2>
+                <p class="section-subtitle">Избранное</p>
+            </div>
+            <div class="catalog-grid">
+                <div class="product-card" data-delay="0">
+                    <div class="product-image-wrapper">
+                        <img src="https://e.radikal.host/2026/04/20/depositphotos_672973070-stock-photo-gold-diamond-ring-isolated-black.webp" alt="Кольца" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Кольца</h3>
+                        <p class="product-price">от 50 000 ₽</p>
+                        <a href="#contact" class="btn">Узнать цену</a>
+                    </div>
+                </div>
+                <div class="product-card" data-delay="0.15">
+                    <div class="product-image-wrapper">
+                        <img src="https://e.radikal.host/2026/04/20/17_001.jpg" alt="Серьги" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Серьги</h3>
+                        <p class="product-price">от 50 000 ₽</p>
+                        <a href="#contact" class="btn">Узнать цену</a>
+                    </div>
+                </div>
+                <div class="product-card" data-delay="0.3">
+                    <div class="product-image-wrapper">
+                        <img src="https://e.radikal.host/2026/04/20/9festoon.webp" alt="Подвески" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Подвески</h3>
+                        <p class="product-price">от 50 000 ₽</p>
+                        <a href="#contact" class="btn">Узнать цену</a>
+                    </div>
+                </div>
+                <div class="product-card" data-delay="0.45">
+                    <div class="product-image-wrapper">
+                        <img src="https://e.radikal.host/2026/04/20/61291ab812b9cc0019632757.webp" alt="Часы" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Часы</h3>
+                        <p class="product-price">от 50 000 ₽</p>
+                        <a href="#contact" class="btn">Узнать цену</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-bg"></div>
+        <div class="container">
+            <div class="about-content">
+                <div class="section-header">
+                    <h2 class="section-title">О доме</h2>
+                </div>
+                <p class="about-text">
+                    LUXE JEWELRY — это синоним совершенства и непревзойдённого качества. 
+                    На протяжении 15 лет мы создаём украшения, которые становятся семейными реликвиями, 
+                    передаваемыми из поколения в поколение.
+                </p>
+                <p class="about-text">
+                    Наши мастера используют только благородные металлы и редкие драгоценные камни, 
+                    создавая шедевры, достойные королевских особ.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="15">0</div>
+                        <p>Лет на рынке</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="5000">0</div>
+                        <p>Клиентов</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="100">0</div>
+                        <p>Мастеров</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Галерея</h2>
+                <p class="section-subtitle">Моменты вечности</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://e.radikal.host/2026/04/20/541.jpg" alt="Ювелирные украшения">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://e.radikal.host/2026/04/20/artikel157_title.jpg" alt="Витрина магазина">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://e.radikal.host/2026/04/20/f8eba32579ec884b7152bd2d0f9d--ukrasheniya-roskoshnyj-komplekt-ukrashenij-s-solntsem.jpg" alt="Комплект украшений">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://e.radikal.host/2026/04/20/pngtree-gold-rings-and-diamond-engagement-ring-elegantly-displayed-on-soft-fabric-image_19366238.webp" alt="Обручальные кольца">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-subtitle">Запишитесь на приём</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Адрес</h4>
+                    <p>Москва, Большая Дмитровка, 15<br>ТЦ «Модный сезон», 3 этаж</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Связь</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="mailto:info@luxejewelry.ru">info@luxejewelry.ru</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Часы</h4>
+                    <p>Ежедневно 10:00 — 22:00<br>Персональный приём</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-line"></div>
+            <div class="footer-logo">LUXE JEWELRY</div>
+            <p class="footer-text">© 2024 Все права защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        // Canvas Noise Effect
+        const canvas = document.getElementById('noise-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function noise() {
+            const imageData = ctx.createImageData(width, height);
+            const buffer = new Uint32Array(imageData.data.buffer);
+            for (let i = 0; i < buffer.length; i++) {
+                if (Math.random() < 0.03) {
+                    buffer[i] = 0xffffffff;
+                }
+            }
+            ctx.putImageData(imageData, 0, 0);
+            requestAnimationFrame(noise);
+        }
+        noise();
+
+        // Мобильное меню
+        function toggleMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const overlay = document.querySelector('.overlay');
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Intersection Observer для анимаций
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay * 1000);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.advantage-card, .product-card, .gallery-item, .contact-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Анимация счётчиков
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(num => {
+                        const target = parseInt(num.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                num.textContent = Math.floor(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                num.textContent = target + (target === 100 ? '%' : target === 5000 ? '+' : '');
+                            }
+                        };
+                        updateCounter();
+                    });
+                    entry.target.querySelectorAll('.stat-item').forEach((item, i) => {
+                        setTimeout(() => item.classList.add('visible'), i * 200);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.about-stats'));
+
+        // Параллакс и шапка
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('parallax-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+            
+            const header = document.querySelector('header');
+            if (scrolled > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 3D эффект для карточек
+        document.querySelectorAll('.advantage-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
